@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} — Мини-блог{% endblock %}
+{% block content %}
+	<article class="post">
+		<h1>{{ post.title }}</h1>
+		<p class="meta">{{ post.created_at.strftime('%d.%m.%Y %H:%M') }}{% if not post.published %} · Черновик{% endif %}</p>
+		<div class="content">{{ html|safe }}</div>
+	</article>
+{% endblock %}
