@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{% if post %}Редактировать{% else %}Новый пост{% endif %} — Мини-блог{% endblock %}
+{% block content %}
+	<h1>{% if post %}Редактировать пост{% else %}Новый пост{% endif %}</h1>
+	<form method="post" class="form">
+		<label>Заголовок<br>
+			<input type="text" name="title" value="{{ post.title if post else '' }}" required>
+		</label>
+		<label>Слаг<br>
+			<input type="text" name="slug" value="{{ post.slug if post else '' }}" placeholder="оставьте пустым для автогенерации">
+		</label>
+		<label>Содержимое (Markdown)<br>
+			<textarea name="content_md" rows="16" required>{{ post.content_md if post else '' }}</textarea>
+		</label>
+		<label class="checkbox">
+			<input type="checkbox" name="published" {% if post and post.published %}checked{% elif not post %}checked{% endif %}> Опубликован
+		</label>
+		<button type="submit">Сохранить</button>
+	</form>
+{% endblock %}

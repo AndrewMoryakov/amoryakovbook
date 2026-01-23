@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Админка — Мини-блог{% endblock %}
+{% block content %}
+	<h1>Посты</h1>
+	<p><a class="btn" href="{{ url_for('admin_new') }}">+ Новый пост</a></p>
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Заголовок</th>
+				<th>Слаг</th>
+				<th>Статус</th>
+				<th>Создан</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for post in posts %}
+				<tr>
+					<td>{{ post.title }}</td>
+					<td><a href="{{ url_for('view_post', slug=post.slug) }}" target="_blank" rel="noopener">{{ post.slug }}</a></td>
+					<td>{% if post.published %}Опубликован{% else %}Черновик{% endif %}</td>
+					<td>{{ post.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+					<td class="actions">
+						<a class="btn" href="{{ url_for('admin_edit', post_id=post.id) }}">Редактировать</a>
+						<form method="post" action="{{ url_for('admin_delete', post_id=post.id) }}" onsubmit="return confirm('Удалить пост?');">
+							<button class="btn danger" type="submit">Удалить</button>
+						</form>
+					</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+{% endblock %}

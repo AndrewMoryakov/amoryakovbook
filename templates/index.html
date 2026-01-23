@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Главная — Мини-блог{% endblock %}
+{% block content %}
+	<h1>Посты</h1>
+	{% if posts %}
+		<ul class="post-list">
+			{% for post in posts %}
+				<li class="post-item">
+					<h2><a href="{{ url_for('view_post', slug=post.slug) }}">{{ post.title }}</a></h2>
+					<p class="meta">{{ post.created_at.strftime('%d.%m.%Y %H:%M') }}{% if not post.published %} · Черновик{% endif %}</p>
+				</li>
+			{% endfor %}
+		</ul>
+	{% else %}
+		<p>Постов пока нет.</p>
+	{% endif %}
+{% endblock %}
