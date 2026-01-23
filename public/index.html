@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Минималистичный блог</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="container">
+                <h1 class="logo"><a href="#" onclick="showHome()">Мой блог</a></h1>
+                <nav class="nav">
+                    <a href="#" onclick="showHome()">Главная</a>
+                    <a href="#" onclick="showAdmin()">Админ</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="container">
+                <!-- Home page -->
+                <div id="home-page" class="page">
+                    <h2>Последние записи</h2>
+                    <div id="posts-list" class="posts-list">
+                        <div class="loading">Загрузка...</div>
+                    </div>
+                </div>
+
+                <!-- Post page -->
+                <div id="post-page" class="page" style="display: none;">
+                    <button onclick="showHome()" class="back-btn">← Назад к списку</button>
+                    <article id="post-content" class="post-content">
+                        <div class="loading">Загрузка...</div>
+                    </article>
+                </div>
+
+                <!-- Admin page -->
+                <div id="admin-page" class="page" style="display: none;">
+                    <div class="admin-header">
+                        <h2>Панель администратора</h2>
+                        <button onclick="showHome()" class="back-btn">← Назад к блогу</button>
+                    </div>
+                    
+                    <div class="admin-actions">
+                        <button onclick="showCreateForm()" class="btn btn-primary">Создать новую запись</button>
+                    </div>
+
+                    <!-- Create/Edit form -->
+                    <div id="post-form" class="post-form" style="display: none;">
+                        <h3 id="form-title">Создать новую запись</h3>
+                        <form id="post-form-element" onsubmit="submitPost(event)">
+                            <input type="hidden" id="post-id" value="">
+                            <div class="form-group">
+                                <label for="post-title">Заголовок:</label>
+                                <input type="text" id="post-title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="post-content">Содержание (Markdown):</label>
+                                <textarea id="post-content-textarea" rows="15" required></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Сохранить</button>
+                                <button type="button" onclick="hideForm()" class="btn btn-secondary">Отмена</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Admin posts list -->
+                    <div id="admin-posts-list" class="admin-posts-list">
+                        <h3>Все записи</h3>
+                        <div id="admin-posts" class="admin-posts">
+                            <div class="loading">Загрузка...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2024 Минималистичный блог. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
